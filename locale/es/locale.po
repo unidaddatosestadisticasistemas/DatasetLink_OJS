@@ -23,6 +23,9 @@ msgstr "Si los datos de su artículo están en un repositorio, escriba el DOI o 
 msgid "plugins.generic.datasetLink.field.invalid"
 msgstr "Escriba un DOI o una URL por línea. No se reconoce: {$values}"
 
+msgid "plugins.generic.datasetLink.field.unreachable"
+msgstr "No se pudo acceder a: {$values}. Verifique que el DOI esté registrado y que la URL esté disponible."
+
 msgid "plugins.generic.datasetLink.article.heading"
 msgstr "Datos de investigación"
 

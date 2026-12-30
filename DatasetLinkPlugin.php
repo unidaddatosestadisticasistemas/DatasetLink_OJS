@@ -84,7 +84,7 @@ class DatasetLinkPlugin extends GenericPlugin
      */
     public function addToForm(string $hookName, FormComponent $form): bool
     {
-        $isMetadata = $form instanceof PKPMetadataForm && $form->id === FORM_METADATA;
+        $isMetadata = $form instanceof PKPMetadataForm && $form->id === PKPMetadataForm::FORM_METADATA;
         $isSubmission = $form instanceof Details;
         if (!$isMetadata && !$isSubmission) {
             return Hook::CONTINUE;
@@ -160,13 +160,27 @@ class DatasetLinkPlugin extends GenericPlugin
         return Hook::CONTINUE;
     }
 
+    /**
+     * Rechaza identificadores con formato inválido y, de los válidos, los que no
+     * resuelven (DOI no registrado / URL que no responde). Esta segunda revisión
+     * hace una petición HTTP por identificador, así que solo corre en guardados
+     * reales (ver validate() y validateSubmission()), no en cada borrador del envío.
+     */
     private function addErrors(array &$errors, ?string $value): void
     {
-        $invalid = DatasetIdentifiers::parse($value)['invalid'];
-        if ($invalid) {
-            $errors[self::FIELD] = [
-                __('plugins.generic.datasetLink.field.invalid', ['values' => implode(', ', $invalid)]),
-            ];
+        $ids = DatasetIdentifiers::parse($value);
+        $messages = [];
+        if ($ids['invalid']) {
+            $messages[] = __('plugins.generic.datasetLink.field.invalid', ['values' => implode(', ', $ids['invalid'])]);
+        }
+        if ($ids['valid']) {
+            $unreachable = DatasetIdentifiers::checkReachable($ids['valid'])['unreachable'];
+            if ($unreachable) {
+                $messages[] = __('plugins.generic.datasetLink.field.unreachable', ['values' => implode(', ', $unreachable)]);
+            }
+        }
+        if ($messages) {
+            $errors[self::FIELD] = $messages;
         }
     }
 
