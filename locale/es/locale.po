@@ -1,0 +1,28 @@
+msgid ""
+msgstr ""
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "plugins.generic.datasetLink.displayName"
+msgstr "Vínculo con datasets"
+
+msgid "plugins.generic.datasetLink.description"
+msgstr "Registra el DOI o la URL de los datasets de un artículo, los muestra en su página y los publica por OAI-PMH como dc:relation."
+
+msgid "plugins.generic.datasetLink.field.label"
+msgstr "Datasets del artículo"
+
+msgid "plugins.generic.datasetLink.field.description"
+msgstr "DOI o URL de cada dataset, uno por línea. Ejemplo: 10.60547/USACH/ABC123"
+
+msgid "plugins.generic.datasetLink.field.description.author"
+msgstr "Si los datos de su artículo están en un repositorio, escriba el DOI o la URL de cada dataset, uno por línea. Ejemplo: 10.60547/USACH/ABC123"
+
+msgid "plugins.generic.datasetLink.field.invalid"
+msgstr "Escriba un DOI o una URL por línea. No se reconoce: {$values}"
+
+msgid "plugins.generic.datasetLink.article.heading"
+msgstr "Datos de investigación"
+
